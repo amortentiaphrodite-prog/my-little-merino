@@ -1,0 +1,16 @@
+{
+  "name": "Meu Diário · Notion & DR",
+  "short_name": "Meu Diário",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fbf8fa",
+  "theme_color": "#fbf8fa",
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
