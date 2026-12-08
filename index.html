@@ -29,7 +29,7 @@
   --sans:"DM Sans",system-ui,-apple-system,sans-serif;
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 }
-body.dark{
+html.dark,body.dark{
   --bg:#161616;
   --surface:#202020;
   --surface-2:#2a2a2a;
@@ -43,7 +43,7 @@ body.dark{
   --pink:#2e2227;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:14.5px/1.5 var(--sans);overflow-x:hidden}
+html,body{margin:0;padding:0;min-height:100%;background:var(--bg);color:var(--ink);font:14.5px/1.5 var(--sans);overflow-x:hidden}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 img{max-width:100%}
@@ -77,7 +77,7 @@ main{max-width:760px;margin:0 auto;padding:16px 16px calc(env(safe-area-inset-bo
 /* Hero & Gallery */
 .nt-hero{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:14px}
 .nt-cover{height:118px;background:linear-gradient(135deg,#f7e4ec,#eceff8) center/cover no-repeat;position:relative}
-body.dark .nt-cover{background:linear-gradient(135deg,#2c2328,#222633) center/cover no-repeat}
+html.dark .nt-cover,body.dark .nt-cover{background:linear-gradient(135deg,#2c2328,#222633) center/cover no-repeat}
 .nt-hero-body{padding:0 16px 14px}
 .nt-float-ico{position:relative;z-index:2;width:54px;height:54px;margin:-27px 0 8px;border-radius:14px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;font-size:24px;box-shadow:0 4px 10px rgba(0,0,0,.06)}
 
@@ -89,7 +89,7 @@ body.dark .nt-cover{background:linear-gradient(135deg,#2c2328,#222633) center/co
 .g-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-align:left;padding:0;display:flex;flex-direction:column;transition:transform .12s;position:relative}
 .g-card:active{transform:scale(.98)}
 .g-img{height:124px;width:100%;background:var(--surface-2) center/cover no-repeat;display:grid;place-items:center;font-size:28px;position:relative;border-bottom:1px solid var(--line)}
-.g-badge{position:absolute;top:8px;left:8px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.92);color:#222;font-size:11px;font-weight:600}
+.g-badge{position:absolute;top:8px;left:8px;padding:3px 9px;border-radius:999px;background:var(--surface);color:var(--ink);border:1px solid var(--line);font-size:11px;font-weight:600}
 .g-body{padding:10px 12px 12px;display:grid;gap:3px}
 .g-title{font-size:14.5px;font-weight:600;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .g-meta{font-size:12px;color:var(--soft)}
@@ -225,6 +225,27 @@ input[type=color]{width:42px;height:32px;border:1px solid var(--line);border-rad
 .fl input,.fl textarea,.fl select{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .inp{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+
+.diary-hero{padding:18px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(135deg,var(--surface),var(--pink));margin-bottom:14px}
+.diary-bubbles{display:flex;gap:12px;overflow-x:auto;padding:8px 2px 14px;scrollbar-width:thin}
+.diary-bubble{flex:0 0 82px;display:grid;justify-items:center;gap:6px;border:0;background:transparent;color:var(--ink);padding:4px;cursor:pointer}
+.diary-bubble .db-avatar{width:62px;height:62px;border-radius:50%;border:2px solid var(--line);background:var(--surface-2);display:grid;place-items:center;background-size:cover;background-position:center;font:600 21px var(--serif);overflow:hidden}
+.diary-bubble.active .db-avatar{outline:3px solid var(--pink-acc);outline-offset:2px}
+.diary-bubble .db-name{font-size:11px;text-align:center;max-width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.diary-profile{border:1px solid var(--line);border-radius:18px;padding:14px;background:var(--surface);margin-bottom:14px}
+.diary-entry{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:13px;margin:9px 0;cursor:pointer}
+.diary-entry h3{font:600 18px var(--serif);margin:5px 0}
+.diary-entry p{font-size:13px;line-height:1.55;color:var(--soft);white-space:pre-wrap;margin:6px 0}
+.diary-entry-photos{display:flex;gap:7px;overflow-x:auto;margin-top:9px}
+.diary-entry-photos img{width:94px;height:82px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.diary-photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}
+.diary-photo-grid .dphoto{position:relative;min-width:0}
+.diary-photo-grid img{width:100%;height:100px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.diary-photo-grid button{position:absolute;top:4px;right:4px;border:0;border-radius:50%;width:24px;height:24px;background:#fff;color:#333}
+.diary-link{display:flex;gap:8px;align-items:center;padding:10px;border-radius:12px;background:var(--surface-2);font-size:12px;margin-top:8px}
+.diary-link button{margin-left:auto}
+.diary-note{font-size:12px;color:var(--soft);line-height:1.5}
+
 </style>
 </head>
 <body>
@@ -241,6 +262,7 @@ input[type=color]{width:42px;height:32px;border:1px solid var(--line);border-rad
 <input type="file" id="f-cimg" accept="image/*" hidden>
 <input type="file" id="f-chimg" accept="image/*" hidden>
 <input type="file" id="f-mbimg" accept="image/*" multiple hidden>
+<input type="file" id="f-diaryimg" accept="image/*" multiple hidden>
 <input type="file" id="f-audio" accept="audio/*" hidden>
 <input type="file" id="f-iconimg" accept="image/*" hidden>
 <input type="file" id="f-libaudio" accept="audio/*" multiple hidden>
@@ -254,6 +276,8 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const fmt=d=>new Date(d).toLocaleDateString('pt-BR',{day:'numeric',month:'short'});
 
 const ICONS={
+  col:'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
+  page:'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>',
   scripts:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>',
   studies:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
   chars:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
@@ -426,6 +450,7 @@ function defState(){
     ],
     studies:[],
     chars:[],
+    diaries:[],
     quotes:QUOTES_DEF,
     qIdx:0,
     subList:['Eu já vivo a minha realidade desejada com leveza.','Tudo coopera naturalmente para o meu desejo já realizado.','Eu sou o criador da minha própria experiência.'],
@@ -446,6 +471,7 @@ const base=defState();
 S=Object.assign(base,S);
 if(!S.quotes||!S.quotes.length)S.quotes=QUOTES_DEF;
 if(!S.moodFolders||!S.moodFolders.length)S.moodFolders=base.moodFolders;
+if(!Array.isArray(S.diaries))S.diaries=[];
 if(!S.studies.length && !localStorage.getItem(KEY+'.st')){
   STUDIES_TPL.forEach(([title,icon,cat,aesKey,bl],i)=>{
     const a=AESTHETICS[aesKey]||AESTHETICS.notion;
@@ -519,7 +545,7 @@ function toggleMusicBlock(blkId){
   });
 }
 
-let tab='scripts', scriptCols=2, scriptAes='all', scriptQ='', studyCat='all', studyQ='', fdr='all';
+let tab='scripts', scriptCols=2, scriptAes='all', scriptQ='', activeColId=null, studyCat='all', studyQ='', fdr='all';
 let mbHidden=false, mbQ='', activeMbFolder=null;
 let P=null, PK=null, lastBlk=0, curBlk=0, C=null, dg=null, justDragged=0, htmlFullEdit=false;
 
@@ -527,13 +553,14 @@ const TABS=[
   ['scripts',ICONS.scripts,'Scripts'],
   ['studies',ICONS.studies,'Estudos'],
   ['chars',ICONS.chars,'Personagens'],
-  ['affs',ICONS.affs,'Afirmações'],
+  ['diary',ICONS.page,'Diários'],
+  ['affs',ICONS.affs,'Afirmações']
   ['lib',ICONS.lib,'Áudios'],
   ['timer',ICONS.timer,'Contador'],
   ['mood',ICONS.mood,'Moodboard']
 ];
 
-function applyTheme(){document.body.classList.toggle('dark',!!S.dark)}
+function applyTheme(){document.documentElement.classList.toggle('dark',!!S.dark);document.body.classList.toggle('dark',!!S.dark)}
 applyTheme();
 
 function renderHeader(){
@@ -553,19 +580,32 @@ function renderHeader(){
 }
 
 function scriptsHTML(){
-  const items=S.scripts.filter(p=>(scriptAes==='all'||p.aes===scriptAes)&&(!scriptQ||(p.title+p.sub).toLowerCase().includes(scriptQ.toLowerCase())));
+  const curCol=activeColId?S.scripts.find(x=>x.id===activeColId):null;
+  if(activeColId && !curCol)activeColId=null;
+  const items=S.scripts.filter(p=>{
+    const inFolder=(p.parentId||null)===(activeColId||null);
+    const matchAes=scriptAes==='all'||p.aes===scriptAes;
+    const matchQ=!scriptQ||(p.title+p.sub).toLowerCase().includes(scriptQ.toLowerCase());
+    return (scriptQ?true:inFolder) && matchAes && matchQ;
+  });
   return `
+    ${curCol?`
+      <div class="row" style="justify-content:space-between;margin-bottom:10px">
+        <button class="btn-pill" data-act="col-back">‹ Voltar para Base de Scripts</button>
+        <button class="btn-pill" data-act="col-del" data-id="${curCol.id}">Excluir coleção</button>
+      </div>
+    `:''}
     <div class="nt-hero">
-      <div class="nt-cover"></div>
+      <div class="nt-cover" style="${curCol?`background:${curCol.cover}`:''}" ${curCol&&curCol.coverImg?`data-cimg="${curCol.coverImg}"`:''}></div>
       <div class="nt-hero-body">
-        <div class="nt-float-ico">୨୧</div>
-        <h1 class="page-h1">Base de Scripts</h1>
-        <p class="page-sub">modo Notion Clean personalizável ou HTML livre completo</p>
+        <div class="nt-float-ico">${curCol?esc(curCol.icon||'୨୧'):'୨୧'}</div>
+        <h1 class="page-h1">${curCol?esc(curCol.title||'Coleção'):'Base de Scripts'}</h1>
+        <p class="page-sub">${curCol?'Collection · toque em + novo para adicionar páginas ou sub-coleções':'Collection · crie Páginas (Notion/HTML) ou Coleções estilo Anytype'}</p>
       </div>
     </div>
     <div class="row" style="margin-bottom:4px">
-      <div class="search-pill" style="flex:1">${ICONS.search}<input type="text" id="sc-search" value="${esc(scriptQ)}" placeholder="buscar script..."></div>
-      <button class="btn-black" data-act="new-script-modal">+ novo script</button>
+      <div class="search-pill" style="flex:1">${ICONS.search}<input type="text" id="sc-search" value="${esc(scriptQ)}" placeholder="buscar script ou coleção..."></div>
+      <button class="btn-black" data-act="new-script-modal">+ novo</button>
     </div>
     <div class="chips">
       <button class="chip ${scriptAes==='all'?'on':''}" data-saes="all">Todos</button>
@@ -576,18 +616,18 @@ function scriptsHTML(){
       <button class="btn-pill" style="padding:4px 10px;font-size:12px" data-act="toggle-cols">${scriptCols===2?'3 colunas':'2 colunas'}</button>
     </div>
     <div class="${scriptCols===3?'grid-3':'grid-2'}">
-      ${items.slice().sort((a,b)=>b.date-a.date).map(p=>`
-        <button class="g-card" data-open="scripts" data-id="${p.id}">
+      ${items.slice().sort((a,b)=>(b.isCol?1:0)-(a.isCol?1:0)||b.date-a.date).map(p=>`
+        <button class="g-card" data-${p.isCol?'opencol':'open'}="scripts" data-id="${p.id}">
           <div class="g-img" style="background:${p.cover}" ${p.coverImg?`data-cimg="${p.coverImg}"`:''}>
-            <span class="g-badge">${p.mode==='fullhtml'?'HTML Livre':esc((AESTHETICS[p.aes]||{name:'Notion'}).name)}</span>
+            <span class="g-badge" style="display:inline-flex;align-items:center;gap:4px">${p.isCol?ICONS.col+' Collection':ICONS.page+' '+(p.mode==='fullhtml'?'HTML Livre':'Page')}</span>
             ${p.coverImg?'':(p.iconImg?`<img class="g-ico-badge" data-img="${p.iconImg}" alt="">`:esc(p.icon||'୨୧'))}
           </div>
           <div class="g-body">
             <div class="g-title">${esc(p.title||'Sem título')}</div>
-            <div class="g-meta">${fmt(p.date)}</div>
+            <div class="g-meta">${p.isCol?'Collection · '+S.scripts.filter(x=>x.parentId===p.id).length+' itens':fmt(p.date)}</div>
           </div>
         </button>
-      `).join('')}<button class="new-page-card" data-act="new-script-modal">+ New page</button>
+      `).join('')}<button class="new-page-card" data-act="new-script-modal">+ New</button>
     </div>
   `;
 }
@@ -635,6 +675,94 @@ function charsHTML(){
       `).join('')||'<div class="empty">Nenhum personagem criado ainda.</div>'}
     </div>
   `;
+}
+
+
+let diaryCharId=null, diaryDraft=null;
+function diaryHTML(){
+  const chars=S.chars||[];
+  if(diaryCharId&&!chars.some(c=>c.id===diaryCharId))diaryCharId=null;
+  const selected=chars.find(c=>c.id===diaryCharId)||null;
+  const entries=selected?S.diaries.filter(x=>x.charId===selected.id).sort((a,b)=>(b.date||'').localeCompare(a.date||'')):[];
+  const linked=selected&&selected.diaryScriptId?S.scripts.find(p=>p.id===selected.diaryScriptId):null;
+  return `
+    <div class="diary-hero">
+      <span class="pink-strip">୨୧ DR JOURNAL</span>
+      <h1 class="page-h1" style="margin:7px 0 3px">Diário das Realidades</h1>
+      <p class="page-sub" style="margin:0">um espaço para guardar memórias, imagens e momentos de cada versão de você.</p>
+    </div>
+    <div class="row" style="justify-content:space-between"><b>Escolha um personagem</b><button class="btn-pill" data-newchar="1">+ personagem</button></div>
+    <div class="diary-bubbles">
+      ${chars.map(c=>`<button class="diary-bubble ${selected&&selected.id===c.id?'active':''}" data-act="diary-select" data-id="${c.id}">
+        <span class="db-avatar" ${c.photo?`data-cimg="${c.photo}"`:''}>${c.photo?'':esc((c.name||'?').slice(0,1).toUpperCase())}</span>
+        <span class="db-name">${esc(c.name||'Sem nome')}</span>
+      </button>`).join('')}
+      ${!chars.length?'<div class="diary-note">Crie primeiro uma ficha em Personagens ou toque em “+ personagem” para começar seu diário.</div>':''}
+    </div>
+    ${selected?`
+      <section class="diary-profile">
+        <div class="row" style="align-items:center">
+          <div class="db-avatar" style="width:68px;height:68px;border-radius:50%;background-size:cover;background-position:center;flex:0 0 68px" ${selected.photo?`data-cimg="${selected.photo}"`:''}>${selected.photo?'':esc((selected.name||'?').slice(0,1).toUpperCase())}</div>
+          <div style="flex:1;min-width:0">
+            <h2 style="font:600 21px var(--serif);margin:0">${esc(selected.name||'Sem nome')}</h2>
+            <div class="diary-note">${esc(selected.dr||'Realidade sem nome')} ${selected.role?'· '+esc(selected.role):''}</div>
+            <div class="diary-note">${entries.length} ${entries.length===1?'registro':'registros'} neste diário</div>
+          </div>
+          <button class="btn-pill" data-act="diary-edit-char" data-id="${selected.id}">Editar ficha</button>
+        </div>
+        <div class="diary-link">
+          <span>୨୧</span>
+          <span style="flex:1"><b>Script desta realidade</b><br>${linked?esc(linked.title):'Nenhum script vinculado'}</span>
+          <button class="btn-pill" data-act="diary-link-script" data-id="${selected.id}">${linked?'Alterar':'Vincular'}</button>
+          ${linked?`<button class="btn-pill" data-act="diary-open-script" data-id="${linked.id}">Abrir</button>`:''}
+        </div>
+      </section>
+      <div class="row" style="justify-content:space-between;margin:12px 0 6px">
+        <div><h2 style="font:600 20px var(--serif);margin:0">Memórias de ${esc(selected.name||'')}</h2><p class="page-sub" style="margin:2px 0 0">cada registro pertence a este personagem</p></div>
+        <button class="btn-black" data-act="diary-new">+ Novo registro</button>
+      </div>
+      ${entries.map(e=>{
+        const linkedEntry=S.scripts.find(p=>p.id===e.scriptId);
+        return `<article class="diary-entry" data-act="diary-edit" data-id="${e.id}">
+          <div class="row" style="justify-content:space-between"><span class="pink-strip">${esc(e.date||'Sem data')}</span><span class="diary-note">${e.images&&e.images.length?`♡ ${e.images.length} foto(s)`:''}</span></div>
+          <h3>${esc(e.title||'Um dia para lembrar')}</h3>
+          <p>${esc((e.body||'').slice(0,190))}${(e.body||'').length>190?'…':''}</p>
+          ${e.images&&e.images.length?`<div class="diary-entry-photos">${e.images.slice(0,4).map(im=>`<img data-img="${im}" alt="Foto do diário">`).join('')}</div>`:''}
+          ${linkedEntry?`<div class="diary-note" style="margin-top:8px">୨୧ Script: ${esc(linkedEntry.title)}</div>`:''}
+        </article>`;
+      }).join('')||'<div class="empty">Ainda não há registros para este personagem. Crie a primeira memória. ♡</div>'}
+    `:`<div class="empty">Selecione um personagem para abrir o diário dele. Cada personagem terá seu próprio espaço, fotos e ligação com um script.</div>`}
+  `;
+}
+function openDiaryEntry(entryId){
+  const old=entryId?(S.diaries.find(x=>x.id===entryId)||(diaryDraft&&diaryDraft.id===entryId?diaryDraft:null)):null;
+  const persisted=!!(entryId&&S.diaries.some(x=>x.id===entryId));
+  const char=S.chars.find(c=>c.id===(old?old.charId:diaryCharId));
+  if(!char){toast('Escolha ou crie um personagem primeiro.');return}
+  diaryDraft=old?{...old,images:[...(old.images||[])]}:{id:uid(),charId:char.id,title:'',date:new Date().toISOString().slice(0,10),body:'',scriptId:char.diaryScriptId||'',images:[]};
+  const scriptOptions=S.scripts.filter(p=>!p.isCol);
+  const dateLabel=diaryDraft.date||new Date().toISOString().slice(0,10);
+  sheet(`
+    <h3>${persisted?'Editar memória':'Novo registro'} · ${esc(char.name||'Personagem')}</h3>
+    <label class="fl">Título do registro<input id="diary-title" type="text" value="${esc(diaryDraft.title)}" placeholder="Um dia especial..."></label>
+    <label class="fl">Data<input id="diary-date" type="date" value="${esc(dateLabel)}"></label>
+    <label class="fl">O que aconteceu nesta realidade?<textarea id="diary-body" rows="7" placeholder="Escreva sua memória, pensamentos e detalhes...">${esc(diaryDraft.body)}</textarea></label>
+    <label class="fl">Script relacionado a esta memória
+      <select id="diary-script"><option value="">Nenhum script vinculado</option>${scriptOptions.map(p=>`<option value="${p.id}" ${diaryDraft.scriptId===p.id?'selected':''}>${esc(p.title||'Sem título')}</option>`).join('')}</select>
+    </label>
+    <div class="row" style="justify-content:space-between;margin-top:10px"><b>Fotografias</b><button class="btn-pill" data-act="diary-add-images">+ Adicionar imagens</button></div>
+    <div class="diary-photo-grid">${diaryDraft.images.map((im,i)=>`<div class="dphoto"><img data-img="${im}" alt="Imagem anexada"><button data-act="diary-remove-image" data-idx="${i}" aria-label="Remover imagem">×</button></div>`).join('')}</div>
+    <p class="diary-note">As imagens são guardadas neste dispositivo. Prefira imagens otimizadas para economizar espaço.</p>
+    <div class="row" style="margin-top:12px">
+      <button class="btn-black" style="flex:1" data-act="diary-save">Salvar memória</button>
+      ${persisted?'<button class="btn-pill" data-act="diary-delete">Excluir</button>':''}
+    </div>
+  `);
+  hydrateMedia();
+}
+function openDiaryScriptLink(charId){
+  const c=S.chars.find(x=>x.id===charId);if(!c)return;
+  sheet(`<h3>Script de ${esc(c.name||'personagem')}</h3><p class="diary-note">Vincule o script principal desta realidade. Ele também será sugerido ao criar novos registros.</p><label class="fl">Escolher script<select id="diary-link-select"><option value="">Nenhum script vinculado</option>${S.scripts.filter(p=>!p.isCol).map(p=>`<option value="${p.id}" ${c.diaryScriptId===p.id?'selected':''}>${esc(p.title||'Sem título')}</option>`).join('')}</select></label><button class="btn-black" style="width:100%" data-act="diary-link-save" data-id="${charId}">Salvar vínculo</button>`);
 }
 
 let subPlaying=false;
@@ -778,6 +906,7 @@ function render(){
   if(tab==='scripts')h=scriptsHTML();
   else if(tab==='studies')h=studiesHTML();
   else if(tab==='chars')h=charsHTML();
+  else if(tab==='diary')h=diaryHTML();
   else if(tab==='affs')h=affsHTML();
   else if(tab==='timer')h=timerHTML();
   else if(tab==='lib')h=libHTML();
@@ -921,6 +1050,7 @@ function openEditor(kind,id,opts){
       sub:'',cat:'meus',date:Date.now(),fullHtml:FULL_HTML_STARTER,
       blocks:[{id:uid(),type:'p',text:''}],_new:1
     };
+    if(kind==='scripts' && activeColId)P.parentId=activeColId;
     S[kind].push(P);
   }
   htmlFullEdit=(P.mode==='fullhtml'&&!!P._new);
@@ -1085,7 +1215,7 @@ function openBlockMenu(i){
 
 document.addEventListener('click',async e=>{
   if(e.target===$('#sheet')){$('#sheet').close();return}
-  const el=e.target.closest('[data-tab],[data-saes],[data-scat],[data-fdr],[data-new],[data-open],[data-ed],[data-add],[data-bm],[data-s],[data-ch],[data-char],[data-newchar],[data-pick],[data-cc],[data-hact],[data-tog],[data-mplay],[data-act]');
+  const el=e.target.closest('[data-tab],[data-saes],[data-scat],[data-fdr],[data-new],[data-open],[data-opencol],[data-ed],[data-add],[data-bm],[data-s],[data-ch],[data-char],[data-newchar],[data-pick],[data-cc],[data-hact],[data-tog],[data-mplay],[data-act]');
   if(!el)return;
   const d=el.dataset,id=d.id;
 
@@ -1094,6 +1224,7 @@ document.addEventListener('click',async e=>{
   if(d.scat){studyCat=d.scat;render();return}
   if(d.fdr){fdr=d.fdr;render();return}
   if(d.new){openEditor(d.new);return}
+  if(d.opencol){activeColId=id;render();return}
   if(d.open){openEditor(d.open,id);return}
   if(d.newchar){openChar();return}
   if(d.char){openChar(d.char);return}
@@ -1123,7 +1254,7 @@ document.addEventListener('click',async e=>{
     if(d.ch==='edit'){$('#sheet').close();openChar(id)}
     if(d.ch==='photo')$('#f-chimg').click();
     if(d.ch==='tint'){C.tint=d.v;save();openChar(C.id)}
-    if(d.ch==='del')askConfirm('Excluir personagem?',()=>{const cid=C.id;S.chars=S.chars.filter(x=>x!==C);['scripts','studies'].forEach(k=>S[k].forEach(p=>p.blocks=p.blocks.filter(b=>b.char!==cid)));closeChar()});
+    if(d.ch==='del')askConfirm('Excluir personagem e o diário associado?',()=>{const cid=C.id;S.chars=S.chars.filter(x=>x!==C);S.diaries=(S.diaries||[]).filter(x=>x.charId!==cid);['scripts','studies'].forEach(k=>S[k].forEach(p=>p.blocks=p.blocks.filter(b=>b.char!==cid)));closeChar()});
     return;
   }
 
@@ -1152,20 +1283,75 @@ document.addEventListener('click',async e=>{
   }
 
   const a=d.act;
+  if(a==='diary-select'){diaryCharId=id;render();return}
+  if(a==='diary-new'){openDiaryEntry();return}
+  if(a==='diary-edit'){openDiaryEntry(id);return}
+  if(a==='diary-edit-char'){C=S.chars.find(x=>x.id===id);if(C){$('#sheet').close();openChar(id)}return}
+  if(a==='diary-link-script'){openDiaryScriptLink(id);return}
+  if(a==='diary-link-save'){const c=S.chars.find(x=>x.id===id);if(c){c.diaryScriptId=$('#diary-link-select').value;save();$('#sheet').close();render()}return}
+  if(a==='diary-open-script'){const p=S.scripts.find(x=>x.id===id);if(p){$('#sheet').close();tab='scripts';activeColId=null;openEditor('scripts',id)}return}
+  if(a==='diary-add-images'){
+    if(diaryDraft){
+      diaryDraft.title=$('#diary-title')?.value.trim()||'';
+      diaryDraft.date=$('#diary-date')?.value||diaryDraft.date;
+      diaryDraft.body=$('#diary-body')?.value||'';
+      diaryDraft.scriptId=$('#diary-script')?.value||'';
+      $('#f-diaryimg').click();
+    }
+    return;
+  }
+  if(a==='diary-remove-image'){if(diaryDraft){diaryDraft.images.splice(+d.idx,1);openDiaryEntry(diaryDraft.id)}return}
+  if(a==='diary-save'){
+    if(!diaryDraft)return;
+    diaryDraft.title=$('#diary-title').value.trim();
+    diaryDraft.date=$('#diary-date').value||new Date().toISOString().slice(0,10);
+    diaryDraft.body=$('#diary-body').value;
+    diaryDraft.scriptId=$('#diary-script').value;
+    if(!diaryDraft.title&&!diaryDraft.body&&!diaryDraft.images.length){toast('Escreva algo ou adicione uma imagem.');return}
+    const ix=S.diaries.findIndex(x=>x.id===diaryDraft.id);
+    if(ix>=0)S.diaries[ix]={...diaryDraft};else S.diaries.push({...diaryDraft});
+    diaryCharId=diaryDraft.charId;
+    const char=S.chars.find(c=>c.id===diaryDraft.charId);if(char&&diaryDraft.scriptId)char.diaryScriptId=diaryDraft.scriptId;
+    diaryDraft=null;save();$('#sheet').close();render();toast('Memória salva! ♡');return;
+  }
+  if(a==='diary-delete'){
+    if(!diaryDraft)return;
+    const eid=diaryDraft.id;askConfirm('Excluir este registro do diário?',()=>{S.diaries=S.diaries.filter(x=>x.id!==eid);diaryDraft=null;save();$('#sheet').close();render()});return;
+  }
   if(a==='toggle-dark'){S.dark=!S.dark;applyTheme();save();render();return}
   if(a==='toggle-cols'){scriptCols=scriptCols===2?3:2;render();return}
   if(a==='new-script-modal'){
     sheet(`
-      <h3>Escolha como criar seu Script</h3>
+      <h3>Tipo de item (Anytype / Notion)</h3>
       <div class="opts" style="margin-bottom:10px">
-        <button data-act="create-script-mode" data-m="notion" style="flex:1"><b>Notion Clean</b><br><span style="font-size:11.5px;opacity:.7">Blocos, imagens, música e fontes</span></button>
-        <button data-act="create-script-mode" data-m="fullhtml" style="flex:1"><b>HTML Personalizado</b><br><span style="font-size:11.5px;opacity:.7">Código livre com prévia ao vivo</span></button>
+        <button data-act="create-script-mode" data-m="notion" style="flex:1"><b>Page (Notion)</b><br><span style="font-size:11.5px;opacity:.7">Blocos, imagens e música</span></button>
+        <button data-act="create-script-mode" data-m="fullhtml" style="flex:1"><b>Page (HTML)</b><br><span style="font-size:11.5px;opacity:.7">Código HTML/CSS livre</span></button>
+        <button data-act="create-col" style="flex:1"><b>Collection</b><br><span style="font-size:11.5px;opacity:.7">Pasta para agrupar scripts</span></button>
       </div>
-      <h3>Ou comece com uma base visual</h3>
+      <h3>Ou comece uma Page com base visual</h3>
       <div class="opts">${Object.entries(AESTHETICS).map(([k,v])=>`<button data-act="create-script-aes" data-aes="${k}">${v.icon} ${v.name}</button>`).join('')}</div>
     `);
     return;
   }
+  if(a==='create-col'){
+    sheet(`
+      <h3>Nova Collection</h3>
+      <label class="fl">Nome da Coleção<input type="text" id="col-nm" placeholder="Ex.: Relacionamentos, Hogwarts, Delicate..."></label>
+      <label class="fl">Ícone / Símbolo<input type="text" id="col-ic" value="୨୧" maxlength="8"></label>
+      <h3>Capa</h3>
+      <div class="sws">${COVERS.map((c,i)=>`<button class="sw cv ${i===1?'on':''}" style="background:${c}" data-colcov="${c}"></button>`).join('')}</div>
+      <button class="btn-black" id="col-ok" style="width:100%;margin-top:14px">Criar Collection</button>
+    `);
+    let chosenCov=COVERS[1];
+    $('#sheet').onclick=ev=>{const b=ev.target.closest('[data-colcov]');if(b){chosenCov=b.dataset.colcov;$('#sheet').querySelectorAll('[data-colcov]').forEach(x=>x.classList.remove('on'));b.classList.add('on')}};
+    $('#col-ok').onclick=()=>{
+      S.scripts.push({id:uid(),isCol:true,parentId:activeColId||null,title:$('#col-nm').value.trim()||'Nova Collection',icon:$('#col-ic').value.trim()||'୨୧',cover:chosenCov,coverImg:'',aes:'coquette',date:Date.now(),blocks:[]});
+      save();$('#sheet').close();render();
+    };
+    return;
+  }
+  if(a==='col-back'){const c=S.scripts.find(x=>x.id===activeColId);activeColId=(c&&c.parentId)||null;render();return}
+  if(a==='col-del'){askConfirm('Excluir esta Collection e seus itens?',()=>{const cid=d.id;S.scripts=S.scripts.filter(x=>x.id!==cid && x.parentId!==cid);activeColId=null;save();render()});return}
   if(a==='create-script-mode'){$('#sheet').close();openEditor('scripts',null,{mode:d.m});return}
   if(a==='create-script-aes'){$('#sheet').close();openEditor('scripts',null,{aes:d.aes});return}
 
@@ -1255,6 +1441,7 @@ document.addEventListener('click',async e=>{
     $('#bk-exp').onclick=async()=>{
       const imgs={},addId=async imgId=>{if(imgId&&!imgs[imgId]){try{const u=await idbOp('get',imgId);if(u)imgs[imgId]=u}catch(e){}}};
       for(const c of S.chars)await addId(c.photo);
+      for(const entry of (S.diaries||[]))for(const im of (entry.images||[]))await addId(im);
       for(const f of S.moodFolders)for(const im of f.imgs)await addId(im);
       for(const k of ['scripts','studies'])for(const p of S[k]){await addId(p.coverImg);for(const b of p.blocks){if(b.type==='img')await addId(b.img);if(b.type==='music')await addId(b.audioId)}}
       const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([JSON.stringify({S,imgs})],{type:'application/json'}));l.download='meu-santuario-backup.json';l.click();toast('Backup exportado!');
@@ -1318,6 +1505,18 @@ $('#f-audio').onchange=async e=>{
     catch(err){toast('Erro ao salvar áudio.')}
   };
   r.readAsDataURL(f);e.target.value='';
+};
+$('#f-diaryimg').onchange=async e=>{
+  const files=[...e.target.files];
+  if(diaryDraft&&files.length){
+    for(const file of files){
+      if(!file.type.startsWith('image/'))continue;
+      await handleImgUpload(file,imgId=>diaryDraft.images.push(imgId));
+    }
+    const draftId=diaryDraft.id;
+    openDiaryEntry(draftId);
+  }
+  e.target.value='';
 };
 $('#f-backup').onchange=async e=>{
   const f=e.target.files[0];if(!f)return;
