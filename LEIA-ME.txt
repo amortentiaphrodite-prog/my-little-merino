@@ -1,0 +1,25 @@
+MEU SANTUÁRIO — ATUALIZAÇÃO COM DIÁRIOS DAS REALIDADES
+
+Arquivos:
+- index.html: interface e funcionalidades atualizadas.
+- sw.js: cache atualizado para a nova versão.
+- manifest.json e icon-512.png: mantidos do projeto original.
+
+Novidades:
+- Nova aba "Diários".
+- Seleção de personagem por bolhas com foto e nome.
+- Diário separado por personagem/realidade.
+- Registros com título, data, texto e várias imagens.
+- Vínculo de cada personagem a um script principal.
+- Vínculo opcional de cada registro a um script.
+- Fotos armazenadas no IndexedDB local.
+- Fotos dos diários incluídas no backup JSON.
+
+ATUALIZAÇÃO:
+Substitua os arquivos index.html e sw.js no mesmo local em que ficam os arquivos atuais do PWA.
+Mantenha manifest.json e icon-512.png.
+Depois publique/instale a atualização pelo mesmo processo que você já usa.
+Se o app continuar mostrando a versão antiga, feche-o completamente e abra novamente para permitir a atualização do cache.
+
+Importante:
+Os dados e fotos ficam no armazenamento local deste dispositivo. Faça um backup em Configurações > Backup Offline antes de atualizar, por segurança.
